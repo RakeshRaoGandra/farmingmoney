@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Easy Calculator</title>
+
+<!-- Icons -->
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --green:#1b5e20;
+  --accent:#388e3c;
+  --light:#e8f5e9;
+  --danger:#c62828;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--light);
+}
+
+.container{
+  max-width:620px;
+  margin:auto;
+  padding:16px;
+}
+
+.header-img{text-align:center;margin-bottom:8px}
+.header-img img{width:80px}
+
+h1{text-align:center;color:var(--green);margin-bottom:4px}
+p{text-align:center;color:#2e7d32;margin-top:0}
+
+.tabs,.lang{
+  display:flex;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+button{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:var(--accent);
+  color:#fff;
+  cursor:pointer;
+  font-size:15px;
+}
+
+button i{margin-right:6px}
+button.active{background:var(--green)}
+
+.card{
+  background:#fff;
+  padding:18px;
+  border-radius:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  margin-bottom:16px;
+}
+
+label{margin-top:12px;display:block;font-weight:bold}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+.calc{background:var(--green)}
+.clear{background:var(--danger)}
+
+.calc,.clear{
+  margin-top:12px;
+  padding:14px;
+  width:100%;
+  color:#fff;
+  border-radius:14px;
+  font-size:16px;
+}
+
+.result{
+  margin-top:14px;
+  background:#f1f8e9;
+  padding:14px;
+  border-radius:12px;
+  font-weight:bold;
+  text-align:center;
+}
+
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<div class="header-img">
+  <img src="https://cdn-icons-png.flaticon.com/512/2909/2909761.png">
+</div>
+
+<h1 id="title">Farmer Easy Calculator</h1>
+<p id="subtitle">Simple • Accurate • Farmer Friendly</p>
+
+<!-- LANGUAGE -->
+<div class="lang">
+  <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+  <button id="teBtn" onclick="setLang('te')">తెలుగు</button>
+</div>
+
+<!-- MAIN TABS -->
+<div class="tabs">
+  <button class="active" onclick="showMain('crop',this)">
+    <i class="fa-solid fa-seedling"></i> Crop
+  </button>
+  <button onclick="showMain('interest',this)">
+    <i class="fa-solid fa-sack-dollar"></i> Interest
+  </button>
+  <button onclick="showMain('date',this)">
+    <i class="fa-solid fa-calendar-days"></i> Date
+  </button>
+</div>
+
+<!-- ================= CROP ================= -->
+<div id="crop" class="card">
+
+  <div class="tabs">
+    <button class="active" onclick="showSub('bags',this)">
+      <i class="fa-solid fa-bag-shopping"></i> Bags
+    </button>
+    <button onclick="showSub('weight',this)">
+      <i class="fa-solid fa-scale-balanced"></i> Weight
+    </button>
+  </div>
+
+  <div id="bags">
+    <label>Number of Bags</label>
+    <input type="number" id="bagCount">
+
+    <label>Bag Weights (KG)</label>
+    <input type="text" id="bagWeights" placeholder="50,48,52">
+
+    <label>Price per Quintal (₹)</label>
+    <input type="number" id="bagPrice">
+
+    <button class="calc" onclick="calcBags()">Calculate</button>
+    <button class="clear" onclick="clearBox('crop')">Clear</button>
+
+    <div class="result" id="bagResult"></div>
+  </div>
+
+  <div id="weight" class="hidden">
+    <label>Quintals</label>
+    <input type="number" id="q">
+
+    <label>Extra KG</label>
+    <input type="number" id="kg">
+
+    <label>Price per Quintal (₹)</label>
+    <input type="number" id="wPrice">
+
+    <button class="calc" onclick="calcWeight()">Calculate</button>
+    <button class="clear" onclick="clearBox('crop')">Clear</button>
+
+    <div class="result" id="wResult"></div>
+  </div>
+</div>
+
+<!-- ================= INTEREST ================= -->
+<div id="interest" class="card hidden">
+
+  <div class="tabs">
+    <button class="active" onclick="showSub2('ip',this)">%</button>
+    <button onclick="showSub2('ir',this)">₹ / 100</button>
+  </div>
+
+  <div id="ip">
+    <label>Principal (₹)</label>
+    <input type="number" id="ipAmt">
+
+    <label>% per Month</label>
+    <input type="number" id="ipRate">
+
+    <label>Months</label>
+    <input type="number" id="ipTime">
+
+    <button class="calc" onclick="calcIP()">Calculate</button>
+    <button class="clear" onclick="clearBox('interest')">Clear</button>
+
+    <div class="result" id="ipResult"></div>
+  </div>
+
+  <div id="ir" class="hidden">
+    <label>Principal (₹)</label>
+    <input type="number" id="irAmt">
+
+    <label>₹ per 100 per Month</label>
+    <input type="number" id="irRate">
+
+    <label>Months</label>
+    <input type="number" id="irTime">
+
+    <button class="calc" onclick="calcIR()">Calculate</button>
+    <button class="clear" onclick="clearBox('interest')">Clear</button>
+
+    <div class="result" id="irResult"></div>
+  </div>
+</div>
+
+<!-- ================= DATE INTEREST ================= -->
+<div id="date" class="card hidden">
+
+  <div class="tabs">
+    <button class="active" onclick="showSub3('dp',this)">%</button>
+    <button onclick="showSub3('dr',this)">₹ / 100</button>
+  </div>
+
+  <div id="dp">
+    <label>Start Date</label>
+    <input type="date" id="ds">
+
+    <label>End Date</label>
+    <input type="date" id="de">
+
+    <label>Principal (₹)</label>
+    <input type="number" id="dpAmt">
+
+    <label>% per Month</label>
+    <input type="number" id="dpRate">
+
+    <button class="calc" onclick="calcDP()">Calculate</button>
+    <button class="clear" onclick="clearBox('date')">Clear</button>
+
+    <div class="result" id="dpResult"></div>
+  </div>
+
+  <div id="dr" class="hidden">
+    <label>Start Date</label>
+    <input type="date" id="rs">
+
+    <label>End Date</label>
+    <input type="date" id="re">
+
+    <label>Principal (₹)</label>
+    <input type="number" id="drAmt">
+
+    <label>₹ per 100 per Month</label>
+    <input type="number" id="drRate">
+
+    <button class="calc" onclick="calcDR()">Calculate</button>
+    <button class="clear" onclick="clearBox('date')">Clear</button>
+
+    <div class="result" id="drResult"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const inr=n=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
+const months=(s,e)=>(e-s)/(1000*60*60*24*30);
+
+function activate(b){
+  b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+}
+
+function showMain(id,b){
+  document.querySelectorAll(".card").forEach(c=>c.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  activate(b);
+}
+
+function showSub(id,b){
+  ["bags","weight"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  activate(b);
+}
+
+function showSub2(id,b){
+  ["ip","ir"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  activate(b);
+}
+
+function showSub3(id,b){
+  ["dp","dr"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  activate(b);
+}
+
+/* CALCULATIONS */
+function calcBags(){
+  const c=+bagCount.value,p=+bagPrice.value;
+  const w=bagWeights.value.split(",").map(Number).filter(x=>x>0);
+  if(c<=0||p<=0||w.length!==c){bagResult.innerHTML="Invalid input";return;}
+  const t=w.reduce((a,b)=>a+b,0);
+  bagResult.innerHTML=`Weight: ${Math.floor(t/100)} Q ${t%100} KG<br>Total: ${inr(t/100*p)}`;
+}
+
+function calcWeight(){
+  const t=(+q.value*100)+(+kg.value),p=+wPrice.value;
+  if(t<=0||p<=0){wResult.innerHTML="Invalid input";return;}
+  wResult.innerHTML=`Weight: ${Math.floor(t/100)} Q ${t%100} KG<br>Total: ${inr(t/100*p)}`;
+}
+
+function calcIP(){
+  const p=+ipAmt.value,r=+ipRate.value,t=+ipTime.value;
+  if(p<=0||r<=0||t<=0){ipResult.innerHTML="Invalid input";return;}
+  const i=p*r*t/100;
+  ipResult.innerHTML=`Interest: ${inr(i)}<br>Total: ${inr(p+i)}`;
+}
+
+function calcIR(){
+  const p=+irAmt.value,r=+irRate.value,t=+irTime.value;
+  if(p<=0||r<=0||t<=0){irResult.innerHTML="Invalid input";return;}
+  const i=(p/100)*r*t;
+  irResult.innerHTML=`Interest: ${inr(i)}<br>Total: ${inr(p+i)}`;
+}
+
+function calcDP(){
+  const s=new Date(ds.value),e=new Date(de.value);
+  const p=+dpAmt.value,r=+dpRate.value;
+  if(e<=s||p<=0||r<=0){dpResult.innerHTML="Invalid input";return;}
+  const m=months(s,e),i=p*r*m/100;
+  dpResult.innerHTML=`Months: ${m.toFixed(2)}<br>Total: ${inr(p+i)}`;
+}
+
+function calcDR(){
+  const s=new Date(rs.value),e=new Date(re.value);
+  const p=+drAmt.value,r=+drRate.value;
+  if(e<=s||p<=0||r<=0){drResult.innerHTML="Invalid input";return;}
+  const m=months(s,e),i=(p/100)*r*m;
+  drResult.innerHTML=`Months: ${m.toFixed(2)}<br>Total: ${inr(p+i)}`;
+}
+
+function clearBox(id){
+  document.querySelectorAll("#"+id+" input").forEach(i=>i.value="");
+  document.querySelectorAll("#"+id+" .result").forEach(r=>r.innerHTML="");
+}
+
+function setLang(l){
+  enBtn.classList.remove("active");
+  teBtn.classList.remove("active");
+  (l==="en"?enBtn:teBtn).classList.add("active");
+  title.innerText=l==="te"?"రైతు సులభ కాలిక్యులేటర్":"Farmer Easy Calculator";
+  subtitle.innerText=l==="te"?"సరళం • ఖచ్చితం • రైతు స్నేహితం":"Simple • Accurate • Farmer Friendly";
+}
+</script>
+</body>
+</html>
